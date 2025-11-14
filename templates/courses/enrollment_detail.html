@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}Enrollment Details - LMS{% endblock %}
+
+{% block content %}
+<div class="container-lg mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <a href="{% url 'my_enrollments' %}" class="btn btn-outline-secondary mb-3">
+                        <i class="fas fa-arrow-left"></i> Back to My Enrollments
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="mb-0">Enrollment Details</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Status</h6>
+                            {% if enrollment.status == 'approved' %}
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle"></i> Approved
+                                </span>
+                            {% elif enrollment.status == 'pending' %}
+                                <span class="badge bg-warning text-dark">
+                                    <i class="fas fa-clock"></i> Pending
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-times-circle"></i> Rejected
+                                </span>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <h6 class="text-muted">Enrollment ID</h6>
+                            <p>#{{ enrollment.pk }}</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <td>{{ enrollment.student_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <td>{{ enrollment.course.code }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Course Name</th>
+                                    <td>{{ enrollment.course.name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Instructor</th>
+                                    <td>{{ enrollment.course.instructor }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Semester</th>
+                                    <td>{{ enrollment.get_semester_display }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Department</th>
+                                    <td>{{ enrollment.get_department_display }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Credits</th>
+                                    <td>{{ enrollment.course.credits }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Enrolled Date</th>
+                                    <td>{{ enrollment.enrolled_at|date:"M d, Y - H:i" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Last Updated</th>
+                                    <td>{{ enrollment.updated_at|date:"M d, Y - H:i" }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Course Details</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Description</h6>
+                    <p>{{ enrollment.course.description }}</p>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Department</h6>
+                            <p>{{ enrollment.course.get_department_display }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Instructor</h6>
+                            <p>{{ enrollment.course.instructor }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Capacity</h6>
+                            <p>{{ enrollment.course.enrollment_count }} / {{ enrollment.course.capacity }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Credits</h6>
+                            <p>{{ enrollment.course.credits }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="{% url 'my_enrollments' %}" class="btn btn-primary me-2">
+                    <i class="fas fa-arrow-left"></i> Back to Enrollments
+                </a>
+                <a href="{% url 'course_detail' enrollment.course.pk %}" class="btn btn-outline-primary">
+                    <i class="fas fa-book"></i> View Course
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

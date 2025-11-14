@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - LMS{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container-lg">
+        <h1 class="mb-4">Welcome to LMS</h1>
+        <p class="lead mb-4">Your Gateway to Engineering Education Excellence</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'signup' %}" class="btn btn-light btn-lg me-2">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        {% else %}
+            <a href="{% url 'course_list' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-book"></i> Browse Courses
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container-lg mb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h3>{{ total_courses }}</h3>
+                <p>Courses Available</p>
+                <i class="fas fa-book" style="font-size: 2rem; color: var(--secondary-color);"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h3>{{ total_students }}</h3>
+                <p>Registered Students</p>
+                <i class="fas fa-users" style="font-size: 2rem; color: var(--success-color);"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h3>{{ total_enrollments }}</h3>
+                <p>Total Enrollments</p>
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--danger-color);"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-lg mb-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="mb-4">About This LMS</h2>
+            <p>Our Learning Management System is designed to facilitate seamless communication between students and instructors. 
+            It provides a comprehensive platform for:</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="fas fa-check text-success"></i> Easy course browsing and enrollment</li>
+                <li class="list-group-item"><i class="fas fa-check text-success"></i> Track your enrollments in real-time</li>
+                <li class="list-group-item"><i class="fas fa-check text-success"></i> View detailed course information</li>
+                <li class="list-group-item"><i class="fas fa-check text-success"></i> Manage your academic profile</li>
+            </ul>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'course_list' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-search"></i> Browse All Courses
+                        </a>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'enroll' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-plus"></i> Enroll Now
+                            </a>
+                            <a href="{% url 'my_enrollments' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-list"></i> View My Enrollments
+                            </a>
+                        {% else %}
+                            <a href="{% url 'signup' %}" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </a>
+                            <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-sign-in-alt"></i> Login to Account
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

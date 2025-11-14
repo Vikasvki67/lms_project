@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: lms-django-app
+    env: python
+    region: singapore
+    plan: free
+    
+    # Build Phase
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py migrate
+      python manage.py collectstatic --noinput
+    
+    # Start Command
+    startCommand: "gunicorn lms_project.wsgi:application"
+    
+    # Environment Variables (set these in Render dashboard)
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: SECRET_KEY
+        sync: false
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "localhost,127.0.0.1"
+    
+    # Static Files
+    staticPublishPath: staticfiles
+    
+    # Health Check
+    healthCheckPath: /
